@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Netlify Uyumluluk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:"DM Sans";src:url("fonts/dm_sans.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#FFFFFF;--surface:#FFFFFF;--elev:#F4F4F5;--fg:#09090B;--muted:#52525B;--faint:#71717A;
+  --border:rgba(0,0,0,.12);--field:#FAFAFA;
+  --ok:#16A34A;--ok-bg:#ECFDF5;--warn:#D97706;--warn-bg:#FFFBEB;--bad:#DC2626;--bad-bg:#FEF2F2;
+  --btn1:#27272A;--btn2:#09090B;--btnfg:#FFFFFF;--chip-on:#E4E4E7;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000;--surface:#0E0E10;--elev:#18181B;--fg:#FAFAFA;--muted:#A1A1AA;--faint:#71717A;
+  --border:rgba(255,255,255,.15);--field:#08080A;
+  --ok:#4ADE80;--ok-bg:#0C2318;--warn:#FBBF24;--warn-bg:#261D0B;--bad:#F87171;--bad-bg:#3B0D12;
+  --btn1:#FFFFFF;--btn2:#E4E4E7;--btnfg:#09090B;--chip-on:#27272A}}
+:root[data-theme="dark"]{
+  --bg:#000;--surface:#0E0E10;--elev:#18181B;--fg:#FAFAFA;--muted:#A1A1AA;--faint:#71717A;
+  --border:rgba(255,255,255,.15);--field:#08080A;
+  --ok:#4ADE80;--ok-bg:#0C2318;--warn:#FBBF24;--warn-bg:#261D0B;--bad:#F87171;--bad-bg:#3B0D12;
+  --btn1:#FFFFFF;--btn2:#E4E4E7;--btnfg:#09090B;--chip-on:#27272A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:400 14.5px/20px "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;color:inherit}
+p{margin:0;color:var(--muted)}
+h1{margin:0;font-size:31px;line-height:37px;font-weight:800;letter-spacing:-.6px}
+h2{margin:0;font-size:19px;line-height:25px;font-weight:700;letter-spacing:-.25px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 16px;height:56px;background:var(--surface);border-bottom:.5px solid var(--border)}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.4px}
+.icon-btn{width:48px;height:48px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .11s}
+.wrap{max-width:600px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.badge{width:40px;height:40px;border-radius:13px;background:var(--elev);border:1px solid var(--border);display:grid;place-items:center;flex:none;overflow:hidden}
+.badge.lg{width:52px;height:52px;border-radius:14px}
+.badge img,.appicon{width:100%;height:100%;object-fit:cover;display:block}
+.title{font-weight:700;font-size:19px;line-height:25px;letter-spacing:-.25px;overflow-wrap:anywhere}
+.name{font-weight:600;font-size:16.5px;line-height:22px;letter-spacing:-.15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.small{font-weight:600;font-size:12px;line-height:16px;color:var(--faint)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cell{background:var(--elev);border-radius:14px;padding:10px 12px;min-width:0}
+.cell b{display:block;font-weight:600;font-size:14px;line-height:18px;overflow-wrap:anywhere}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg);stroke-width:8}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:19px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--border);background:var(--elev);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:transform .11s}
+.chip[aria-pressed=true]{background:var(--chip-on);border-color:color-mix(in srgb,var(--fg) 45%,transparent)}
+.chip svg{width:16px;height:16px;display:none}.chip[aria-pressed=true] svg{display:block}
+.field{position:relative}
+.field svg{position:absolute;left:14px;top:16px;color:var(--muted)}
+input{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--border);background:var(--field);color:var(--fg);font:inherit;font-size:16px;padding:0 14px 0 44px}
+input:focus{outline:none;border-color:color-mix(in srgb,var(--fg) 55%,transparent)}
+.btn{min-height:48px;width:100%;border-radius:16px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);background:linear-gradient(var(--btn1),var(--btn2));color:var(--btnfg);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;cursor:pointer;transition:transform .11s}
+.btn:active,.chip:active,.icon-btn:active{transform:scale(.975)}
+.app{padding:14px;cursor:pointer;text-align:left;width:100%;transition:transform .11s}
+.app:active{transform:scale(.985)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:14px;padding:6px 10px;font-weight:600;font-size:12px;line-height:16px;border:1px solid;white-space:nowrap}
+.pill svg{width:16px;height:16px}
+.ok{color:var(--ok);background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.warn{color:var(--warn);background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.bad{color:var(--bad);background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.note{display:flex;gap:10px;font-weight:600;font-size:12px;line-height:16px;color:var(--faint);padding-top:8px}
+.note svg{width:16px;height:16px}
+.spin{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--fg);animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.demo{border-radius:14px;padding:10px 12px;background:var(--warn-bg);color:var(--warn);font-weight:600;font-size:12px;line-height:16px}
+/* Sheet */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.68);display:flex;align-items:flex-end;justify-content:center;animation:fade .28s}
+.sheet{width:100%;max-width:600px;max-height:92%;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-bottom:0;border-radius:28px 28px 0 0;padding:12px 18px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px;animation:up .28s ease-out}
+.scrim.closing{animation:fadeo .22s forwards}.scrim.closing .sheet{animation:down .22s forwards}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--border);margin:0 auto}
+@keyframes up{from{transform:translateY(100%)}}@keyframes down{to{transform:translateY(100%)}}
+@keyframes fade{from{opacity:0}}@keyframes fadeo{to{opacity:0}}
+.vbox{display:flex;gap:14px;align-items:center;border-radius:24px;padding:18px;border:1px solid}
+.vbox .badge{background:transparent}
+.vbox h2{font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.4px}
+.vbox p{color:var(--fg)}
+.meter{display:flex;flex-direction:column;gap:6px}
+.meter .top{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.track{height:8px;border-radius:99px;background:var(--elev);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;transition:width .65s ease}
+.reasons{display:flex;flex-direction:column;gap:10px}
+.reason{display:flex;gap:10px}.reason svg{width:18px;height:18px;margin-top:1px}
+.info{background:var(--elev);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.info div{display:flex;gap:12px}.info span{flex:1;font-weight:600;font-size:12px;line-height:16px;color:var(--faint)}.info b{flex:1;font-weight:600;font-size:14px;line-height:18px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important}}
+</style>
+</head>
+<body>
+<div class="bar"><span class="logo">Netlify</span>
+  <button class="icon-btn" id="refresh" aria-label="Yeniden tara"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button></div>
+<main class="wrap">
+  <div style="display:flex;flex-direction:column;gap:6px"><h1>Bu telefon kaldırır mı?</h1>
+    <p>Telefonundaki uygulamaları ve oyunları kendimiz buluyoruz. Birine dokun, telefonunun onu kaldırıp kaldırmayacağını gör.</p></div>
+  <div id="demo"></div>
+  <section class="card" id="device" aria-label="Telefonun"></section>
+  <div class="chips" id="chips" role="radiogroup" aria-label="Filtre"></div>
+  <div class="field"><svg viewBox="0 0 24 24"><path d="M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0z"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="q" type="search" placeholder="Uygulama ara" aria-label="Uygulama ara" autocomplete="off"></div>
+  <div id="list" style="display:flex;flex-direction:column;gap:12px" aria-live="polite"></div>
+  <div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Sonuçlar tahmindir; gerçek performans testi değildir. Oyunların sonradan indirdiği veri dosyaları boyuta dahil edilmez.</span></div>
+</main>
+<div id="sheetHost"></div>
+
+<script>
+var IC={
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ phone:'<path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M12 18h.01"/>',
+ game:'<path d="M6 11h4"/><path d="M8 9v4"/><path d="M15 12h.01"/><path d="M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z"/>',
+ cpu:'<path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6v6H9z"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>'
+};
+function ic(n,cls){return '<svg viewBox="0 0 24 24"'+(cls?' class="'+cls+'"':'')+' aria-hidden="true">'+IC[n]+'</svg>'}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function nf(n,d){return Number(n).toLocaleString('tr-TR',{maximumFractionDigits:d==null?1:d})}
+function $(i){return document.getElementById(i)}
+var REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+var N=window.NetlifyNative;
+var S={device:null,apps:[],filter:'games',q:'',loading:true,sel:null};
+var FILTERS=[['games','Oyunlar'],['apps','Uygulamalar'],['all','Tümü']];
+
+function tone(v){return v==='STRUGGLE'?'warn':(v==='NO'?'bad':'ok')}
+function vIcon(v){return v==='STRUGGLE'?'alert':(v==='NO'?'x':'check')}
+function pill(a){return '<span class="pill '+tone(a.verdict)+'">'+ic(vIcon(a.verdict))+esc(a.title)+'</span>'}
+function ringColor(s){return s>=80?'var(--ok)':(s>=50?'var(--warn)':'var(--bad)')}
+
+/* ---- Telefon kartı ---- */
+function renderDevice(){
+  var d=S.device; if(!d){$('device').innerHTML='<div class="row"><div class="spin"></div><p>Telefon algılanıyor…</p></div>';return}
+  var C=2*Math.PI*36, off=C*(1-d.score/100);
+  var specs=[['RAM',nf(d.ramGb)+' GB'],['Boş alan',nf(d.freeGb)+' GB'],
+    ['İşlemci',d.cores+' çekirdek'+(d.freqMhz>0?' · '+nf(d.freqMhz/1000)+' GHz':'')],
+    ['Ekran',d.width+' × '+d.height+' · '+d.dpi+' dpi'],
+    ['Grafik','OpenGL ES '+d.gl+(d.vulkan?' · Vulkan':'')],['Mimari',d.abi]];
+  $('device').innerHTML=
+   '<div class="row"><div class="badge">'+ic('phone')+'</div><div class="grow"><div class="title">'+esc(d.name)+'</div>'+
+   '<p>Android '+esc(d.release)+' · '+esc(d.soc)+'</p></div></div>'+
+   '<div class="row" style="gap:16px"><div class="ring" role="img" aria-label="Güç skoru '+d.score+' / 100"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" stroke="var(--border)"/>'+
+   '<circle id="rc" cx="42" cy="42" r="36" stroke="'+ringColor(d.score)+'" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" style="transition:stroke-dashoffset .7s ease"/></svg><span>'+d.score+'</span></div>'+
+   '<div class="grow"><div class="name" style="white-space:normal">'+esc(d.tier)+'</div><p>'+esc(d.tierText)+'</p></div></div>'+
+   '<div class="specs">'+specs.map(function(s){return '<div class="cell"><span class="small">'+s[0]+'</span><b>'+esc(s[1])+'</b></div>'}).join('')+'</div>';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){var r=$('rc');if(r)r.style.strokeDashoffset=off})});
+}
+
+/* ---- Filtre ve liste ---- */
+function renderChips(){
+  $('chips').innerHTML=FILTERS.map(function(f){return '<button class="chip" role="radio" aria-checked="'+(S.filter===f[0])+'" aria-pressed="'+(S.filter===f[0])+'" data-f="'+f[0]+'">'+ic('check')+f[1]+'</button>'}).join('');
+}
+function visible(){
+  var q=S.q.trim().toLowerCase();
+  return S.apps.filter(function(a){
+    var ok=S.filter==='games'?a.isGame:(S.filter==='apps'?(!a.isGame&&!a.isSystem):(!a.isSystem||a.isGame));
+    return ok&&(!q||a.label.toLowerCase().indexOf(q)>=0);
+  });
+}
+function renderList(){
+  var box=$('list');
+  if(S.loading){box.innerHTML='<div class="card"><div class="row"><div class="spin"></div><p>Telefon ve uygulamalar taranıyor…</p></div></div>';return}
+  var v=visible();
+  if(!v.length){box.innerHTML='<div class="card"><div class="title">Uygulama bulunamadı</div><p>Seçili filtre ya da aramayla eşleşen uygulama yok.</p><button class="btn" id="all">Tümünü göster</button></div>';
+    $('all').onclick=function(){S.q='';$('q').value='';S.filter='all';renderChips();renderList()};return}
+  var st=v.filter(function(a){return a.verdict==='STRUGGLE'}).length, no=v.filter(function(a){return a.verdict==='NO'}).length;
+  box.innerHTML='<span class="small">'+v.length+' uygulama · '+st+' zorlanır · '+no+' kaldırmaz</span>'+
+   v.map(function(a){
+     var i=S.apps.indexOf(a);
+     return '<button class="card app" data-i="'+i+'"><div class="row"><div class="badge" style="width:44px;height:44px">'+
+       (a.icon?'<img class="appicon" alt="" src="'+a.icon+'">':ic(a.isGame?'game':'cpu'))+'</div>'+
+       '<div class="grow"><div class="name">'+esc(a.label)+'</div><span class="small">'+nf(a.sizeMb,0)+' MB'+(a.isGame?' · Oyun':'')+'</span></div>'+pill(a)+'</div></button>';
+   }).join('');
+}
+
+/* ---- Ayrıntı sayfası ---- */
+function openSheet(a){
+  S.sel=a; var t=tone(a.verdict);
+  var info=[['Boyut (APK)',nf(a.sizeMb,0)+' MB'],['En düşük Android düzeyi',a.minSdk],['Hedef Android düzeyi',a.targetSdk],
+    ['Grafik',(a.gl?'OpenGL ES '+a.gl:'Belirtilmemiş')+(a.vulkan?' · Vulkan':'')],['Motor',a.engine]];
+  if(a.abis&&a.abis.length)info.push(['Mimari',a.abis.join(', ')]);
+  $('sheetHost').innerHTML='<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(a.label)+'"><div class="grab"></div>'+
+   '<div class="row"><div class="badge lg">'+(a.icon?'<img class="appicon" alt="" src="'+a.icon+'">':ic(a.isGame?'game':'cpu'))+'</div><div class="grow"><div class="title">'+esc(a.label)+'</div><span class="small" style="overflow-wrap:anywhere">'+esc(a.pkg)+'</span></div></div>'+
+   '<div class="vbox '+t+'"><div class="badge" style="width:48px;height:48px">'+ic(vIcon(a.verdict))+'</div><div><h2>'+esc(a.title)+'</h2><p>'+esc(a.hint)+'</p></div></div>'+
+   '<div class="meter"><div class="top"><span style="color:var(--muted)">Telefonunun gücü</span><span>'+a.have+' / 100</span></div><div class="track"><div class="fill" data-w="'+a.have+'" style="background:var(--fg)"></div></div></div>'+
+   '<div class="meter"><div class="top"><span style="color:var(--muted)">Uygulamanın tahmini ihtiyacı</span><span>'+a.need+' / 100</span></div><div class="track"><div class="fill" data-w="'+a.need+'" style="background:var(--'+(t==='ok'?'ok':t)+')"></div></div></div>'+
+   '<div class="reasons"><b style="font-size:16.5px">Nedenler</b>'+a.reasons.map(function(r){
+      var k=r.kind==='OK'?['check','ok']:(r.kind==='WARN'?['alert','warn']:['x','bad']);
+      return '<div class="reason"><span class="'+k[1]+'" style="background:none;border:0;padding:0;display:flex">'+ic(k[0])+'</span><span>'+esc(r.text)+'</span></div>'}).join('')+'</div>'+
+   '<div class="info">'+info.map(function(x){return '<div><span>'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>'+
+   '<button class="btn" id="ok">Tamam</button></div></div>';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.fill'),function(f){f.style.width=f.getAttribute('data-w')+'%'})})});
+  $('ok').onclick=closeSheet;
+  $('scrim').onclick=function(e){if(e.target===this)closeSheet()};
+}
+function closeSheet(){
+  var s=$('scrim'); if(!s){S.sel=null;return}
+  s.classList.add('closing'); S.sel=null;
+  setTimeout(function(){$('sheetHost').innerHTML=''},REDUCE?0:220);
+}
+window.__netlifyBack=function(){if(S.sel){closeSheet();return true}return false};
+
+/* ---- Olaylar ---- */
+$('chips').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;S.filter=b.getAttribute('data-f');renderChips();renderList()};
+$('list').onclick=function(e){var b=e.target.closest('.app');if(!b)return;openSheet(S.apps[+b.getAttribute('data-i')])};
+$('q').oninput=function(){S.q=this.value;renderList()};
+$('refresh').onclick=function(){S.loading=true;renderList();scan()};
+
+/* ---- Veri kaynağı: Android köprüsü ya da tarayıcı demosu ---- */
+window.__netlifyOnScan=function(json){
+  var d=JSON.parse(json); S.device=d.device; S.apps=d.apps; S.loading=false; renderDevice(); renderList();
+};
+function scan(){
+  if(N){N.requestScan();return}
+  setTimeout(function(){window.__netlifyOnScan(JSON.stringify(demoData()))},500);
+}
+function demoData(){
+  var mem=navigator.deviceMemory||4, cores=navigator.hardwareConcurrency||8, score=Math.min(100,Math.round(mem/8*40+cores/8*10+25+15));
+  var dev={name:'Tarayıcı demosu',release:'—',soc:'—',ramGb:mem,freeGb:0,cores:cores,freqMhz:0,width:screen.width,height:screen.height,dpi:Math.round(96*(devicePixelRatio||1)),gl:'3.2',vulkan:false,abi:'—',score:score,tier:score<35?'Sınırlı güç':score<60?'Orta güç':score<80?'Güçlü':'Çok güçlü',tierText:'Bu değerler tarayıcıdan alınan yaklaşık bilgilerdir.'};
+  function app(label,game,mb,need,extra){var v=score-need>=15?'EASY':score-need>=0?'OK':score-need>=-15?'STRUGGLE':'NO';
+    var T={EASY:['Rahat kaldırır','Bu uygulama telefonunun gücünün rahatça altında.'],OK:['Kaldırır','Normal ayarlarda sorunsuz çalışması beklenir.'],STRUGGLE:['Zorlanır','Açılır ama takılma olabilir. Grafik ve çözünürlük ayarını düşür.'],NO:['Kaldırmaz','Bu telefonda çalışmayabilir ya da çok kötü performans verir.']}[v];
+    return {pkg:'demo.'+label.toLowerCase().replace(/\W+/g,'.'),label:label,icon:null,isGame:game,isSystem:false,sizeMb:mb,minSdk:24,targetSdk:34,gl:game?'3.1':'',vulkan:false,engine:game?'Unity':'Yok',abis:game?['arm64-v8a']:[],verdict:v,title:T[0],hint:T[1],need:need,have:score,
+      reasons:[{kind:'OK',text:'Android sürümün uyumlu (en az 24 gerekiyor).'}].concat(mem<4&&need>=55?[{kind:'WARN',text:'RAM düşük ('+mem+' GB). Ağır oyunlarda kapanma yaşanabilir.'}]:[])}}
+  return {device:dev,apps:[app('Örnek ağır oyun',true,310,78),app('Örnek orta oyun',true,150,45),app('Örnek hafif oyun',true,60,15),app('Örnek mesajlaşma',false,90,18)]};
+}
+
+(function init(){
+  renderChips(); renderDevice(); renderList();
+  if(N){
+    document.documentElement.setAttribute('data-theme',N.isDark()?'dark':'light');
+    try{S.device=JSON.parse(N.getDevice());renderDevice()}catch(e){}
+  }else{
+    $('demo').innerHTML='<div class="demo">Demo modu: gerçek uygulama listesi yalnızca Android uygulamasının içinde görünür.</div>';
+  }
+  scan();
+})();
+</script>
+</body>
+</html>

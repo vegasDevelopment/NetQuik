@@ -1,0 +1,16 @@
+{
+  "_not": "need: uygulamanın tahmini güç ihtiyacı (0-100). minRamMb: önerilen en az RAM. Değerler yaklaşık tahmindir, serbestçe düzenleyebilirsin.",
+  "apps": [
+    { "name": "PUBG Mobile",           "package": "com.tencent.ig",                    "need": 62, "minRamMb": 3072 },
+    { "name": "Free Fire",             "package": "com.dts.freefireth",                "need": 38, "minRamMb": 2048 },
+    { "name": "Genshin Impact",        "package": "com.miHoYo.GenshinImpact",          "need": 78, "minRamMb": 4096 },
+    { "name": "Honkai: Star Rail",     "package": "com.HoYoverse.hkrpgoversea",        "need": 80, "minRamMb": 4096 },
+    { "name": "Brawl Stars",           "package": "com.supercell.brawlstars",          "need": 28, "minRamMb": 2048 },
+    { "name": "Clash of Clans",        "package": "com.supercell.clashofclans",        "need": 22, "minRamMb": 2048 },
+    { "name": "Minecraft",             "package": "com.mojang.minecraftpe",            "need": 30, "minRamMb": 2048 },
+    { "name": "Call of Duty: Mobile",  "package": "com.activision.callofduty.shooter", "need": 65, "minRamMb": 3072 },
+    { "name": "Roblox",                "package": "com.roblox.client",                 "need": 30, "minRamMb": 2048 },
+    { "name": "Mobile Legends",        "package": "com.mobile.legends",                "need": 45, "minRamMb": 3072 },
+    { "name": "Subway Surfers",        "package": "com.kiloo.subwaysurf",              "need": 15, "minRamMb": 1024 }
+  ]
+}
